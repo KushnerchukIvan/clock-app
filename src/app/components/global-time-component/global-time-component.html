@@ -1,0 +1,28 @@
+<main>
+  <div class="header-row">
+    <span class="current-time">{{ g.getTimeForZone('Europe/Kyiv') }}</span>
+    <button class="add-btn" (click)="g.openModal()">+</button>
+  </div>
+
+  @if (g.isModalOpen()) {
+    <div class="modal-overlay" (click)="g.closeModal()">
+      <div class="cities_to_select" (click)="$event.stopPropagation()">
+        <select [ngModel]="g.selectedCity()" (ngModelChange)="g.selectedCity.set($event)">
+          @for (item of g.cities; track item.name) {
+            <option [ngValue]="item">{{ item.name }}</option>
+          }
+        </select>
+        <button (click)="g.selectAndClose()">select</button>
+      </div>
+    </div>
+  }
+
+  <div class="clocks-grid">
+    @for (item of g.myClocks(); track item.name) {
+      <div class="clock-card">
+        <h2>{{ item.name }}</h2>
+        <p>{{ g.getTimeForZone(item.zone) }}</p>
+      </div>
+    }
+  </div>
+</main>

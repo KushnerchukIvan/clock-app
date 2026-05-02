@@ -1,0 +1,159 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center; // ← це було відсутнє
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+> div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem;
+  max-width: 420px;
+  width: 100%;
+  background: #1a1a1a;
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+
+  h1 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #555;
+  }
+
+  .inputs-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .time-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    label {
+      font-size: 11px;
+      color: #444;
+      letter-spacing: 0.08em;
+    }
+
+    input[type='number'] {
+      width: 72px;
+      height: 52px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 500;
+      font-family: 'Courier New', monospace;
+      background: #242424;
+      border: 0.5px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      color: #e0e0e0;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      -moz-appearance: textfield;
+
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+      }
+
+      &:focus {
+        border-color: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
+      }
+    }
+  }
+
+  .colon {
+    font-size: 26px;
+    font-weight: 500;
+    color: #444;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 16px;
+  }
+
+  .display {
+    font-size: 48px;
+    font-weight: 500;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.06em;
+    color: #f0f0f0;
+    background: #242424;
+    border: 0.5px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 0.5rem 1.5rem;
+  }
+}
+
+// Панель кнопок
+.buttons {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 20px;
+
+  button {
+    flex: 1;
+    height: 42px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.12s, transform 0.08s;
+    letter-spacing: 0.04em;
+
+    &:active {
+      transform: scale(0.97);
+    }
+
+    // start
+    &:nth-child(1) {
+      background: #1D9E75;
+      color: #ffffff;
+
+      &:hover {
+        opacity: 0.85;
+      }
+    }
+
+    // pause
+    &:nth-child(2) {
+      background: #2e2e2e;
+      color: #aaaaaa;
+      border: 0.5px solid rgba(255, 255, 255, 0.1);
+
+      &:hover {
+        background: #383838;
+        color: #dddddd;
+      }
+    }
+
+    // reset
+    &:nth-child(3) {
+      background: #3a1a1a;
+      color: #d85a30;
+      border: 0.5px solid rgba(216, 90, 48, 0.3);
+
+      &:hover {
+        background: #4a2020;
+      }
+    }
+  }
+}

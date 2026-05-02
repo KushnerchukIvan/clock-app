@@ -1,0 +1,90 @@
+main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0f0f0f;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+
+  h1 {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: #777;
+    margin: 0 0 1.5rem;
+  }
+
+  .display {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 1rem 2.5rem;
+    font-size: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    color: #fff;
+  }
+
+  .laps {
+    width: 300px;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 1.5rem;
+
+    p {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #1f1f1f;
+      font-size: 0.9rem;
+      color: #aaa;
+      margin: 0;
+
+      b {
+        color: #555;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .controls {
+    display: flex;
+    gap: 0.75rem;
+
+    button {
+      padding: 0.65rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+
+      &:hover {
+        opacity: 0.85;
+      }
+
+      &.btn-start {
+        background: #2ecc71;
+        color: #fff;
+      }
+
+      &.btn-stop {
+        background: #2a2a2a;
+        color: #aaa;
+      }
+
+      &.btn-lap {
+        background: #2a2a2a;
+        color: #aaa;
+      }
+
+      &.btn-reset {
+        background: #3d1a1a;
+        color: #e74c3c;
+      }
+    }
+  }
+}

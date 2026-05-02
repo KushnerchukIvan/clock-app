@@ -1,0 +1,23 @@
+<main>
+  <h1>STOPWATCH</h1>
+
+  <div class="display">
+    {{ sw.pad(sw.hours()) }} : {{ sw.pad(sw.minutes()) }} : {{ sw.pad(sw.seconds()) }}
+  </div>
+
+  <div class="laps">
+    @for (item of sw.laps(); track $index) {
+      <p>
+        <b>Lap {{ $index + 1 }}</b>
+        <span>{{ item }}</span>
+      </p>
+    }
+  </div>
+
+  <div class="controls">
+    <button class="btn-start" (click)="sw.start()">start</button>
+    <button class="btn-stop" (click)="sw.stop()">stop</button>
+    <button class="btn-lap" (click)="sw.lap()">lap</button>
+    <button class="btn-reset" (click)="sw.reset()">reset</button>
+  </div>
+</main>

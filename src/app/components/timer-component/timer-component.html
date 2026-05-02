@@ -1,0 +1,27 @@
+<div>
+  <section>
+    <h1>Timer</h1>
+    <div class="inputs-row">
+      <div class="time-group">
+        <input type="number" min="0" [ngModel]="t.hours()" (ngModelChange)="t.hours.set($event)">
+        <label>hr</label>
+      </div>
+      <span class="colon">:</span>
+      <div class="time-group">
+        <input type="number" min="0" [ngModel]="t.minutes()" (ngModelChange)="t.minutes.set($event)">
+        <label>min</label>
+      </div>
+      <span class="colon">:</span>
+      <div class="time-group">
+        <input type="number" min="0" [ngModel]="t.seconds()" (ngModelChange)="t.seconds.set($event)">
+        <label>sec</label>
+      </div>
+    </div>
+    <div class="display">{{ t.pad(t.hours()) }} : {{ t.pad(t.minutes()) }} : {{ t.pad(t.seconds()) }}</div>
+  </section>
+  <div class="buttons">
+    <button (click)="t.start()">start</button>
+    <button (click)="t.pause()">pause</button>
+    <button (click)="t.reset()">reset</button>
+  </div>
+</div>
